@@ -830,6 +830,13 @@ section {
 }
 
 /* ========== SKILLS ========== */
+.section-lead {
+    margin-top: .9rem;
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
 .legend {
     display: flex;
     align-items: center;
