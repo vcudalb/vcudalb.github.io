@@ -22,15 +22,29 @@
         return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    themeToggle.addEventListener('click', () => {
-        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(next) {
         root.setAttribute('data-theme', next);
+        if (themeColor) themeColor.setAttribute('content', next === 'dark' ? '#0B0A10' : '#FAFAF9');
         try {
             localStorage.setItem('theme', next);
         } catch (e) {
             /* storage unavailable: theme still applies for this visit */
         }
+    }
+
+    themeToggle.addEventListener('click', () => {
+        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (document.startViewTransition && !reduce) {
+            document.startViewTransition(() => applyTheme(next));
+        } else {
+            applyTheme(next);
+        }
     });
+
+    if (themeColor && currentTheme() === 'light') themeColor.setAttribute('content', '#FAFAF9');
 
     // Header border + back-to-top button on scroll
     const toTop = document.getElementById('to-top');
