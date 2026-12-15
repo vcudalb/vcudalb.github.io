@@ -362,21 +362,15 @@ section {
     font-weight: 500;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--accent);
     margin-bottom: .75rem;
 }
 
-.eyebrow span {
-    color: var(--accent);
-}
-
-.eyebrow span::after {
+.eyebrow::before {
     content: "";
     display: inline-block;
     width: 1.5rem;
     height: 1px;
-    margin-left: .6rem;
-    vertical-align: middle;
     background: currentColor;
 }
 
@@ -498,22 +492,6 @@ section {
     letter-spacing: -.05em;
     line-height: .95;
     background: linear-gradient(180deg, var(--text) 30%, color-mix(in srgb, var(--text) 55%, transparent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.hero__role {
-    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-    font-weight: 500;
-    letter-spacing: -.02em;
-    color: var(--muted);
-    line-height: 1.3;
-}
-
-.hero__role em {
-    font-style: normal;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -659,124 +637,6 @@ section {
 
 @keyframes spin {
     to { --angle: 360deg; }
-}
-
-/* ========== BENTO ========== */
-.bento {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: minmax(10.5rem, auto);
-    gap: 1rem;
-}
-
-.tile {
-    position: relative;
-    overflow: hidden;
-    padding: 1.6rem;
-    border-radius: var(--radius);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    display: flex;
-    flex-direction: column;
-    gap: .5rem;
-    transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
-}
-
-.tile:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--border-strong);
-}
-
-.tile h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -.02em;
-}
-
-.tile p:not(.tile__kicker) {
-    color: var(--muted);
-    font-size: .93rem;
-}
-
-.tile__kicker {
-    font-family: var(--mono);
-    font-size: .72rem;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--accent);
-}
-
-.tile--wide {
-    grid-column: span 2;
-    grid-row: span 2;
-    justify-content: flex-end;
-}
-
-.tile--wide h3 {
-    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-    line-height: 1.15;
-    letter-spacing: -.03em;
-}
-
-.tile--accent {
-    background:
-        radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%),
-        radial-gradient(80% 60% at 0% 100%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 60%),
-        var(--surface);
-}
-
-.tile--accent::before {
-    content: "";
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    width: 5.5rem;
-    height: 5.5rem;
-    border-radius: 1.25rem;
-    border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
-    background:
-        linear-gradient(color-mix(in srgb, var(--accent) 25%, transparent) 1px, transparent 1px) 0 0 / 100% 25%,
-        linear-gradient(90deg, color-mix(in srgb, var(--accent) 25%, transparent) 1px, transparent 1px) 0 0 / 25% 100%;
-    transform: rotate(8deg);
-    opacity: .8;
-}
-
-.tile--stat {
-    justify-content: center;
-}
-
-.tile--stat strong {
-    font-size: clamp(2.6rem, 5vw, 3.6rem);
-    font-weight: 700;
-    letter-spacing: -.05em;
-    line-height: 1;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.tile--stat span {
-    color: var(--muted);
-    font-size: .9rem;
-}
-
-.tile--ai {
-    grid-column: 1 / -1;
-}
-
-.tile--ai::after {
-    content: "✦";
-    position: absolute;
-    right: 1.25rem;
-    top: .9rem;
-    font-size: 1.6rem;
-    color: var(--accent);
-    opacity: .7;
 }
 
 /* ========== ABOUT ========== */
@@ -1342,20 +1202,6 @@ section {
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 1024px) {
-    .bento {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .tile--wide,
-    .tile--ai {
-        grid-column: span 2;
-    }
-
-    .tile--wide {
-        grid-row: span 1;
-        min-height: 15rem;
-    }
-
     .skills-grid,
     .projects-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1449,16 +1295,10 @@ section {
         display: none;
     }
 
-    .bento,
     .skills-grid,
     .skills-grid--4,
     .projects-grid {
         grid-template-columns: 1fr;
-    }
-
-    .tile--wide,
-    .tile--ai {
-        grid-column: auto;
     }
 
     .timeline {
@@ -1513,9 +1353,7 @@ section {
         animation: none !important;
     }
 
-    .hero__name,
-    .hero__role em,
-    .tile--stat strong {
+    .hero__name {
         color: #000000 !important;
         background: none !important;
     }
@@ -1524,7 +1362,7 @@ section {
         padding-block: 1.25rem;
     }
 
-    .card, .tile, .role, .company {
+    .card, .role, .company {
         break-inside: avoid;
         box-shadow: none !important;
         -webkit-backdrop-filter: none;
