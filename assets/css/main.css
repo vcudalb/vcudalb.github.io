@@ -504,6 +504,36 @@ section {
     margin-bottom: 2rem;
 }
 
+.hero__stats {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 1.1rem clamp(1rem, 2.5vw, 2rem);
+    margin: 0 0 2rem;
+    padding: 1.1rem 0 0;
+    border-top: 1px solid var(--border);
+}
+
+.hero__stats dt {
+    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    white-space: nowrap;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero__stats dd {
+    margin: .3rem 0 0;
+    max-width: 16ch;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.35;
+}
+
 .btn-container {
     display: flex;
     flex-wrap: wrap;
@@ -1005,6 +1035,50 @@ section {
     margin-left: auto;
 }
 
+.role__more {
+    margin-top: .6rem;
+}
+
+.role__more > summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: .8rem;
+    color: var(--accent);
+}
+
+.role__more > summary::-webkit-details-marker {
+    display: none;
+}
+
+.role__more > summary::before {
+    content: "+";
+    display: inline-grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: .75rem;
+    line-height: 1;
+    transition: transform .25s var(--ease);
+}
+
+.role__more[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.role__more > summary:hover {
+    text-decoration: underline;
+}
+
+.role__more > ul {
+    margin-top: .6rem;
+}
+
 /* ========== PROJECTS ========== */
 .projects-grid {
     display: grid;
@@ -1035,6 +1109,7 @@ section {
 .project__img img {
     aspect-ratio: 16 / 10;
     width: 100%;
+    height: auto;
     object-fit: cover;
     transition: transform .6s var(--ease);
 }
@@ -1122,6 +1197,15 @@ section {
     justify-content: center;
     gap: .6rem;
     padding: 1.6rem 1.8rem;
+}
+
+.project__body--stack {
+    flex: 1;
+}
+
+.project__body--stack .project__link {
+    margin-top: auto;
+    padding-top: .4rem;
 }
 
 .project__body--stack p {
@@ -1341,6 +1425,10 @@ section {
 }
 
 @media (max-width: 600px) {
+    .hero__stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .project--featured {
         grid-template-columns: 1fr;
     }
@@ -1421,7 +1509,8 @@ section {
         animation: none !important;
     }
 
-    .hero__name {
+    .hero__name,
+    .hero__stats dt {
         color: #000000 !important;
         background: none !important;
     }

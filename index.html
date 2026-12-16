@@ -19,7 +19,7 @@
     <meta property="og:image" content="https://vcudalb.github.io/assets/images/profile-pic.png"/>
     <meta name="twitter:card" content="summary"/>
 
-    <link rel="icon" href="./assets/images/profile-pic.png"/>
+    <link rel="icon" type="image/png" href="./assets/images/favicon-64.png"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap"
@@ -136,13 +136,19 @@
                 Staff Software Engineer with <strong>11+ years</strong> across GameTech, fintech, telecom, retail
                 and e-commerce, from back-end and data platforms to front end, cloud and AI tooling.
             </p>
-            <div class="btn-container fade-up" style="--d:3">
+            <dl class="hero__stats fade-up" style="--d:3">
+                <div><dt>11+</dt><dd>years shipping production software</dd></div>
+                <div><dt>7</dt><dd>projects built from scratch, live with real customers</dd></div>
+                <div><dt>3</dt><dd>engineering teams coordinated</dd></div>
+                <div><dt>100</dt><dd>interns mentored across 5 internships</dd></div>
+            </dl>
+            <div class="btn-container fade-up" style="--d:4">
                 <a class="btn btn-primary" href="./assets/docs/resume.pdf" target="_blank" rel="noopener">
                     <svg class="ic"><use href="#i-download"/></svg> Download CV
                 </a>
                 <a class="btn btn-ghost" href="#contact">Get in touch</a>
             </div>
-            <div class="hero__meta fade-up" style="--d:4">
+            <div class="hero__meta fade-up" style="--d:5">
                 <span class="hero__loc"><svg class="ic"><use href="#i-pin"/></svg> Chișinău, Moldova · open to remote</span>
                 <div class="socials">
                     <a href="https://www.linkedin.com/in/vasile-cudalb-98441497/" target="_blank" rel="noopener"
@@ -159,7 +165,7 @@
             </div>
         </div>
         <div class="hero__pic fade-up" style="--d:2">
-            <img src="./assets/images/profile-pic.png" alt="Portrait of Vasile Cudalb" width="420" height="420"
+            <img src="./assets/images/profile.webp" alt="Portrait of Vasile Cudalb" width="420" height="420"
                  fetchpriority="high"/>
         </div>
     </section>
@@ -183,8 +189,7 @@
                 <p>
                     Today I'm the <strong>technical lead for a team of 7</strong> on a multi-tenant regulatory
                     reporting platform for one of the world's leading GameTech companies. I'm leading its migration
-                    to a <strong>Databricks lakehouse</strong>, cut report loading time across operators from
-                    <strong>10 s to 300 ms</strong>, designed its <strong>Kafka</strong> event backbone, and
+                    to a <strong>Databricks lakehouse</strong>, designed its <strong>Kafka</strong> event backbone, and
                     coordinated the <strong>3 engineering teams</strong> that extended it with new markets and
                     operators.
                 </p>
@@ -381,24 +386,29 @@
                             leading the migration, extending it with new markets and operators. I ran the technical
                             alignment calls, wrote the integration documentation and produced the architecture and
                             sequence diagrams, so each team could integrate on its own.</li>
-                        <li>Designed the <strong>Kafka</strong> event backbone. Business data and the outbox row are
-                            written in one SQL transaction (<strong>transactional outbox</strong>), a background reaper
-                            retries anything not yet delivered, and consumers are idempotent. Together this gives
-                            at-least-once delivery to Kafka and the data lake.</li>
-                        <li>Built a <strong>multi-tenant .NET 8 worker model</strong>: one host per country and
-                            operator on a shared bootstrapper, with a state-machine job lifecycle (schedule, retry,
-                            cancel, complete).</li>
-                        <li>Plan SQL Server schema and stored-procedure changes with a release order that keeps
-                            deployments <strong>zero-downtime</strong>.</li>
-                        <li>Delivered the <strong>Angular 18</strong> orchestration back office: report catalogue, run
-                            history, SQL and Databricks runs side by side, and audited manual reprocessing.</li>
                         <li class="ai-moment">Drove adoption of the team's <strong>Claude Code-based AI engineering
                             assistant</strong> and wrote the review and coding guidelines its agents follow. It covers
                             MR review, applying review comments, ticket-to-MR implementation and pre-release go/no-go
                             checks.</li>
-                        <li class="ai-moment">Used AI agents to map about 160 legacy stored procedures, and the reports
-                            that depend on them, ahead of the migration. Then I reviewed the specs they generated.</li>
                     </ul>
+                    <details class="role__more">
+                        <summary>5 more highlights</summary>
+                        <ul>
+                            <li>Designed the <strong>Kafka</strong> event backbone. Business data and the outbox row are
+                                written in one SQL transaction (<strong>transactional outbox</strong>), a background reaper
+                                retries anything not yet delivered, and consumers are idempotent. Together this gives
+                                at-least-once delivery to Kafka and the data lake.</li>
+                            <li>Built a <strong>multi-tenant .NET 8 worker model</strong>: one host per country and
+                                operator on a shared bootstrapper, with a state-machine job lifecycle (schedule, retry,
+                                cancel, complete).</li>
+                            <li>Plan SQL Server schema and stored-procedure changes with a release order that keeps
+                                deployments <strong>zero-downtime</strong>.</li>
+                            <li>Delivered the <strong>Angular 18</strong> orchestration back office: report catalogue, run
+                                history, SQL and Databricks runs side by side, and audited manual reprocessing.</li>
+                            <li class="ai-moment">Used AI agents to map about 160 legacy stored procedures, and the reports
+                                that depend on them, ahead of the migration. Then I reviewed the specs they generated.</li>
+                        </ul>
+                    </details>
                     <p class="tech">.NET 8 · ASP.NET Core · Apache Kafka · Transactional Outbox · Databricks · Delta Lake ·
                         SQL Server · EF Core · Angular 18 · Kubernetes · OpenShift · GitLab CI · Claude Code · MCP</p>
                 </li>
@@ -618,28 +628,51 @@
             </a>
             <a class="card project" href="https://github.com/vcudalb/authenticator" target="_blank" rel="noopener">
                 <div class="project__img">
-                    <img src="./assets/images/project-2.png" alt="Authenticator project screenshot" loading="lazy"/>
+                    <img src="./assets/images/project-2.webp" alt="Authenticator project screenshot" width="800" height="525" loading="lazy" decoding="async"/>
                 </div>
-                <div class="project__body">
+                <div class="project__body project__body--stack">
                     <h3>Authenticator</h3>
+                    <p>Identity and token service that manages users and issues and validates secure tokens. Built on .NET with IdentityServer, EF Core and SQL Server, with CI on every push.</p>
+                    <ul class="chips">
+                        <li class="hl">.NET</li>
+                        <li class="hl">IdentityServer</li>
+                        <li>EF Core</li>
+                        <li>SQL Server</li>
+                        <li>Docker</li>
+                    </ul>
                     <span class="project__link">View on GitHub <svg class="ic"><use href="#i-arrow"/></svg></span>
                 </div>
             </a>
             <a class="card project" href="https://github.com/vcudalb/gaffer" target="_blank" rel="noopener">
                 <div class="project__img">
-                    <img src="./assets/images/project-1.png" alt="Gaffer Discord bot screenshot" loading="lazy"/>
+                    <img src="./assets/images/project-1.webp" alt="Gaffer Discord bot screenshot" width="800" height="800" loading="lazy" decoding="async"/>
                 </div>
-                <div class="project__body">
+                <div class="project__body project__body--stack">
                     <h3>Gaffer: Discord bot</h3>
+                    <p>Discord bot with music playback, weather and CS2 stats slash commands, written in TypeScript with discord.js and InversifyJS dependency injection.</p>
+                    <ul class="chips">
+                        <li class="hl">TypeScript</li>
+                        <li class="hl">Node.js</li>
+                        <li>discord.js</li>
+                        <li>InversifyJS</li>
+                        <li>Mocha</li>
+                    </ul>
                     <span class="project__link">View on GitHub <svg class="ic"><use href="#i-arrow"/></svg></span>
                 </div>
             </a>
             <a class="card project" href="https://github.com/vcudalb/vcudalb.github.io" target="_blank" rel="noopener">
                 <div class="project__img">
-                    <img src="./assets/images/project-3.png" alt="Personal portfolio screenshot" loading="lazy"/>
+                    <img src="./assets/images/project-3.webp" alt="Personal portfolio screenshot" width="800" height="552" loading="lazy" decoding="async"/>
                 </div>
-                <div class="project__body">
+                <div class="project__body project__body--stack">
                     <h3>This portfolio</h3>
+                    <p>The site you are on: plain HTML, CSS and JavaScript on GitHub Pages with no build step, light and dark themes and view transitions.</p>
+                    <ul class="chips">
+                        <li class="hl">HTML</li>
+                        <li class="hl">CSS</li>
+                        <li>JavaScript</li>
+                        <li>GitHub Pages</li>
+                    </ul>
                     <span class="project__link">View on GitHub <svg class="ic"><use href="#i-arrow"/></svg></span>
                 </div>
             </a>
